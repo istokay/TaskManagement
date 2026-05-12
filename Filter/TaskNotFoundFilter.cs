@@ -9,6 +9,7 @@ public class TaskNotFoundFilter : ExceptionFilterAttribute
     public override void OnException(ExceptionContext context)
     {
         if (context.Exception is TaskNotFoundException te)
+        {
             context.Result = new ObjectResult(new
             {
                 error = te.Message,
@@ -17,6 +18,7 @@ public class TaskNotFoundFilter : ExceptionFilterAttribute
                 StatusCode = 404
             };
 
-        context.ExceptionHandled = true;
+            context.ExceptionHandled = true;
+        }
     }
 }

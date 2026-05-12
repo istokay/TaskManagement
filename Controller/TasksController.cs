@@ -9,12 +9,12 @@ using TaskManagement.Services;
 [Route("api/{controller}")]
 public class TasksController(ITaskService taskService) : ControllerBase
 {
-    [HttpGet("isCompleted")]
+    [HttpGet("{isCompleted:bool}")]
     public async Task<ActionResult<IReadOnlyCollection<TaskItem>>> GetAllTasks(bool? isCompleted)
     {
         return Ok(await taskService.GetAllTasks(isCompleted));
     }
-    [HttpGet("id")]
+    [HttpGet("{id:guid}")]
     public async Task<ActionResult<TaskItem>> GetTask(Guid id)
     {
         var result = await taskService.GetTask(id);
@@ -26,13 +26,13 @@ public class TasksController(ITaskService taskService) : ControllerBase
         var result = await taskService.CreateTask(taskItem);
         return Ok(result);
     }
-    [HttpDelete("id")]
+    [HttpDelete("{id:guid}")]
     public async Task<ActionResult> DeleteTask(Guid id)
     {
         await taskService.DeleteTask(id);
         return Ok();
     }
-    [HttpPut("id")]
+    [HttpPut("{id:guid}")]
     public async Task<ActionResult> UpdateTask(Guid id, TaskItem taskItem)
     {
         var result = await taskService.UpdateTask(id, taskItem);

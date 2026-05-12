@@ -13,9 +13,9 @@ builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo
     {
-        Title = "MyImmo API",
+        Title = "Task Management API",
         Version = "v1",
-        Description = "API documentation for MyImmo real estate endpoints."
+        Description = "API documentation for task management api endpoints."
     });
 });
 builder.Services.AddControllers(options =>

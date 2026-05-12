@@ -8,13 +8,13 @@ public class TaskRepository(TaskDbContext dbContext) : ITaskRepository
 {
     public async Task<TaskItem?> CreateTask(CreateTaskDto taskItem)
     {
-        var id = new Guid();
+        var id = Guid.NewGuid();
         await dbContext.AddAsync(new TaskItem
         {
             Id = id,
             Title = taskItem.Title,
             Description = taskItem.Description,
-            CreatedAt = DateTime.Now
+            CreatedAt = DateTime.UtcNow
         });
 
         await dbContext.SaveChangesAsync();
