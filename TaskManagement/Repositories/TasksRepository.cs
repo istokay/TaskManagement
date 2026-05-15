@@ -42,7 +42,7 @@ public class TaskRepository(TaskDbContext dbContext) : ITaskRepository
         return result;
     }
 
-    public async Task<IReadOnlyCollection<TaskItem>> GetAllTasks(bool? isCompleted)
+    public async Task<IReadOnlyCollection<TaskItem>> GetAllTasks(bool? isCompleted = false)
     {
         if (isCompleted == true)
             return await dbContext.TaskItems.AsNoTracking().Where(ti => ti.IsCompleted == true).OrderBy(ti => ti.CreatedAt).ToListAsync();
