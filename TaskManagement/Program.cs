@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 using TaskManagement.Filter;
 using TaskManagement.Repositories;
@@ -22,6 +23,8 @@ builder.Services.AddControllers(options =>
 {
     options.Filters.Add<TaskNotFoundFilter>();
 });
+builder.Services.AddDbContext<TaskDbContext>(options =>
+    options.UseSqlite("Data Source=tasks.db"));
 
 builder.Services.AddScoped<ITaskService, TaskService>();
 builder.Services.AddScoped<ITaskRepository, TaskRepository>();
